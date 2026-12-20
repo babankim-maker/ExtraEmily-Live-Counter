@@ -5,151 +5,297 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queen Sussy Herself</title>
   <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --border: #383838;
+      --text: #ffffff;
+      --muted: #a6a6a6;
+      --accent-a: #00c6ff;
+      --accent-b: #7d5fff;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #121212;
-      color: #fff;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: Arial, sans-serif;
       margin: 0;
-      padding: 20px;
+      padding: 24px;
+    }
+
+    body.compact .top-image,
+    body.compact .link,
+    body.compact .card-meta {
+      display: none;
+    }
+
+    .header {
+      max-width: 960px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .top-image img {
+      width: min(300px, 100%);
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      text-align: center;
-      margin-bottom: 40px;
-      font-size: 2.5em;
-      font-weight: bold;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #00c6ff, #7d5fff);
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .top-image {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .top-image img {
-      width: 300px;
-      height: auto;
-      border-radius: 12px;
-    
-      display: inline-block;
+    .emote {
+      width: 44px;
+      height: 44px;
+      vertical-align: middle;
+      -webkit-text-fill-color: initial;
     }
 
     .container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 340px));
+      gap: 28px;
       justify-content: center;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .counter {
-      border: 1px solid #444;
+      width: 100%;
+      border: 1px solid var(--border);
       padding: 20px;
       text-align: center;
-      background-color: #1e1e1e;
+      background-color: var(--card);
       border-radius: 12px;
-      width: 340px;
-      box-shadow: 0 0 15px #00c6ff;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-bottom: 10px;
+      box-shadow: 0 0 15px rgba(0, 198, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .counter:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 25px #7d5fff;
+      transform: translateY(-4px);
+      box-shadow: 0 0 24px rgba(125, 95, 255, 0.65);
+    }
+
+    .counter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     h2 {
-      margin-bottom: 15px;
-      color: #00c6ff;
+      margin: 0;
+      color: var(--accent-a);
+      font-size: 1.25rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      background: #2a2a2a;
+      color: var(--text);
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent-a);
+    }
+
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 84px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #161616;
+      border: 1px solid #2f2f2f;
     }
 
     iframe {
+      width: 100%;
+      height: 100%;
       border: 0;
-      width: 300px;
-      height: 80px;
-      background-color: #fff;
-      border-radius: 6px;
+      display: block;
     }
 
-    .link {
-      text-align: center;
-      margin-bottom: 20px;
+    .fallback {
+      display: none;
+      position: inset 0;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 8px;
+    }
+
+    .frame-wrap.is-fallback iframe { display: none; }
+    .frame-wrap.is-fallback .fallback { display: flex; }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .link a {
-      color: #7d5fff;
+      color: var(--accent-b);
       text-decoration: none;
       font-weight: bold;
-      transition: color 0.3s ease;
     }
 
     .link a:hover {
-      color: #00c6ff;
+      color: var(--accent-a);
     }
   </style>
 </head>
-  
-
 <body>
-   <div class="title">
-  <div class="top-image">
-    <img src="https://i.imgur.com/yBMxsVx.png" alt="SLAYYY">
-  </div>
- 
-<h1>
-  <img src="https://cdn.betterttv.net/emote/653576c2e7a70043a8aeaf70/3x.webp" alt="start gif" width="50" align="middle">
-  👑ExtraEmily's Live Followers Counter👑
-  <img src="https://cdn.betterttv.net/emote/653576c2e7a70043a8aeaf70/3x.webp" alt="end gif" width="50" align="middle">
-</h1>
-
-
-  <div class="container">
-    <div>
-      <div class="counter">
-        <h2>Twitch</h2>
-        <iframe src="https://livecounts.io/embed/twitch-live-follower-counter/extraemily"></iframe>
-      </div>
-      <div class="link">
-        <a href="https://www.twitch.tv/extraemily" target="_blank">ExEm Twitch</a>
-      </div>
+  <header class="header">
+    <div class="top-image">
+      <img src="https://i.imgur.com/yBMxsVx.png" alt="SLAYYY">
     </div>
+    <h1>
+      <img class="emote" src="https://cdn.betterttv.net/emote/653576c2e7a70043a8aeaf70/3x.webp" alt="">
+      ExtraEmily's Live Followers Counter
+      <img class="emote" src="https://cdn.betterttv.net/emote/653576c2e7a70043a8aeaf70/3x.webp" alt="">
+    </h1>
+  </header>
 
-    <div>
-      <div class="counter">
-        <h2>TikTok</h2>
-        <iframe src="https://livecounts.io/embed/tiktok-live-follower-counter/extraemily"></iframe>
-      </div>
-      <div class="link">
-        <a href="https://www.tiktok.com/@extraemily" target="_blank">TikTok Profile</a>
-      </div>
-    </div>
+  <main class="container" id="counters"></main>
 
-    <div>
-      <div class="counter">
-        <h2>YouTube</h2>
-        <iframe src="https://livecounts.io/embed/youtube-live-subscriber-counter/UCN4PUx0xlsaGTNPxgQYPjKA"></iframe>
-      </div>
-      <div class="link">
-        <a href="https://www.youtube.com/@ExtraEmily" target="_blank">YouTube Channel</a>
-      </div>
-    </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("compact") === "1" || params.get("obs") === "1") {
+      document.body.classList.add("compact");
+    }
 
-    <div>
-      <div class="counter">
-        <h2>Twitter</h2>
-        <iframe src="https://livecounts.io/embed/twitter-live-follower-counter/extraemilyy"></iframe>
-      </div>
-      <div class="link">
-        <a href="https://twitter.com/extraemilyy" target="_blank">Visit Twitter 🙄</a>
-      </div>
-    </div>
-  </div>
+    const PLATFORMS = [
+      {
+        name: "Twitch",
+        embed: "https://livecounts.io/embed/twitch-live-follower-counter/extraemily",
+        url: "https://www.twitch.tv/extraemily",
+        label: "ExEm Twitch"
+      },
+      {
+        name: "TikTok",
+        embed: "https://livecounts.io/embed/tiktok-live-follower-counter/extraemily",
+        url: "https://www.tiktok.com/@extraemily",
+        label: "TikTok Profile"
+      },
+      {
+        name: "YouTube",
+        embed: "https://livecounts.io/embed/youtube-live-subscriber-counter/UCN4PUx0xlsaGTNPxgQYPjKA",
+        url: "https://www.youtube.com/@ExtraEmily",
+        label: "YouTube Channel"
+      },
+      {
+        name: "Twitter",
+        embed: "https://livecounts.io/embed/twitter-live-follower-counter/extraemilyy",
+        url: "https://twitter.com/extraemilyy",
+        label: "Visit Twitter 🙄"
+      }
+    ];
+
+    const container = document.getElementById("counters");
+
+    PLATFORMS.forEach((p) => {
+      const card = document.createElement("section");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="counter">
+          <div class="counter-top">
+            <h2>${p.name}</h2>
+            <div class="controls">
+              <span class="status" data-status>Loading</span>
+              <button type="button" data-reload>Reload</button>
+            </div>
+          </div>
+          <div class="frame-wrap" data-wrap>
+            <iframe src="${p.embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="fallback">Embed blocked or slow. Use Reload or open the profile.</div>
+          </div>
+        </div>
+        <div class="card-meta" data-updated>Last checked: --</div>
+        <div class="link">
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.label}</a>
+        </div>
+      `;
+
+      const wrap = card.querySelector("[data-wrap]");
+      const iframe = wrap.querySelector("iframe");
+      const status = card.querySelector("[data-status]");
+      const updated = card.querySelector("[data-updated]");
+      const reloadBtn = card.querySelector("[data-reload]");
+
+      let timer;
+      const startLoad = () => {
+        wrap.classList.remove("is-fallback");
+        status.textContent = "Loading";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (status.textContent === "Loading") {
+            status.textContent = "Timeout";
+            wrap.classList.add("is-fallback");
+          }
+        }, 8000);
+      };
+
+      iframe.addEventListener("load", () => {
+        clearTimeout(timer);
+        status.textContent = "Embed";
+        updated.textContent = `Last checked: ${new Date().toLocaleTimeString()}`;
+      });
+
+      iframe.addEventListener("error", () => {
+        clearTimeout(timer);
+        status.textContent = "Error";
+        wrap.classList.add("is-fallback");
+      });
+
+      reloadBtn.addEventListener("click", () => {
+        startLoad();
+        iframe.src = p.embed;
+      });
+
+      startLoad();
+      container.appendChild(card);
+    });
+  </script>
 </body>
 </html>
-
-
 
 
 
